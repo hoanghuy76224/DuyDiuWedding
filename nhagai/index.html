@@ -1112,15 +1112,6 @@ const Cygne=(()=>{
     setTimeout(()=>stage.remove(),3900);
   }
   $('#env-stage').addEventListener('click',open);
-  if(location.hash.toLowerCase()!=='#admin'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const sk=document.createElement('button');sk.type='button';sk.id='cy-skip';sk.textContent='Bỏ qua ›';
-    sk.style.cssText='position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:2147483000;padding:10px 18px;border:1px solid rgba(91,31,40,.35);border-radius:999px;background:rgba(255,251,246,.92);color:#5B1F28;font:600 14px/1 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer';
-    document.body.appendChild(sk);
-    const gone=()=>{sk.remove();mo.disconnect();removeEventListener('hashchange',gone);};
-    const art=$('.inv-cy'),mo=new MutationObserver(()=>{if(art.classList.contains('cy-untied'))gone();});
-    mo.observe(art,{attributes:true,attributeFilter:['class']});addEventListener('hashchange',gone);
-    sk.addEventListener('click',e=>{e.stopPropagation();open();$('#env-stage')?.remove();fx.skip();gone();});
-  }
   musicButton?.addEventListener('click',()=>{Music.on?Music.stop():Music.start();musicState();});
   $('.rsvp-shortcut')?.addEventListener('click',()=>$('#cy-rsvp').scrollIntoView({behavior:'smooth'}));
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&Music.on){Music.stop();musicState();}});
