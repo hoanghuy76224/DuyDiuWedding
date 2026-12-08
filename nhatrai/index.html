@@ -580,17 +580,12 @@ body.adm-on .dock,body.adm-on .cy-stage,body.adm-on #toast{display:none!importan
 .dd-pair span{display:block;aspect-ratio:2/3;border-radius:12px;background-size:cover;background-position:center 40%}
 .dd-end{width:66%;max-width:280px;margin:0 auto 18px}
 .dd-end span{display:block;aspect-ratio:2/3;border-radius:999px;background-size:cover;background-position:center 45%}
-.dd-intro-photo{position:fixed;inset:0;z-index:2147482000;background:#F6F2EA;opacity:0;pointer-events:auto;overflow:hidden;transition:opacity 1s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.dd-intro-photo{position:fixed;inset:0;z-index:2147482000;background:#F6F2EA;opacity:0;pointer-events:auto;overflow:hidden;transition:opacity .9s cubic-bezier(.4,0,.2,1);cursor:pointer}
 .dd-intro-photo.in{opacity:1}
 .dd-intro-photo.out{opacity:0;transition:opacity .95s cubic-bezier(.4,0,.2,1);pointer-events:none}
-.dd-intro-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;transform:scale(1.06);transition:transform 3.4s cubic-bezier(.22,.61,.36,1)}
+.dd-intro-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;transform:scale(1.06);transition:transform 2.6s cubic-bezier(.22,.61,.36,1)}
 .dd-intro-photo.in img{transform:scale(1)}
-.dd-intro-photo::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(58,10,17,.72) 0%,rgba(58,10,17,.22) 34%,transparent 62%)}
-.dd-intro-cap{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 52px);z-index:2;text-align:center;color:#FFF9F2;padding:0 18px;opacity:0;transform:translateY(12px);transition:opacity .9s ease .35s,transform .9s ease .35s;pointer-events:none}
-.dd-intro-photo.in .dd-intro-cap{opacity:1;transform:none}
-.dd-intro-cap small{display:block;font:600 11px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.34em;text-transform:uppercase;opacity:.92;margin-bottom:6px;text-shadow:0 1px 8px rgba(46,12,18,.6)}
-.dd-intro-cap b{display:block;font:400 clamp(28px,8.5vw,46px)/1.2 'Ephesis','Great Vibes',cursive;white-space:nowrap;text-shadow:0 2px 14px rgba(46,12,18,.75)}
-.dd-intro-cap span{display:block;font:600 13px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.26em;margin-top:6px;opacity:.92;text-shadow:0 1px 8px rgba(46,12,18,.6)}
+.dd-intro-photo.out img{transform:scale(.94);transition:transform .95s cubic-bezier(.4,0,.2,1)}
 @media(min-width:600px){.dd-intro-photo{background:#231317}.dd-intro-photo img{max-width:520px;margin:0 auto;box-shadow:0 0 60px rgba(46,12,18,.32)}}
 </style><style>.inv-cy .cy-nm{font-size:clamp(24px,9.6cqi,48px)!important;gap:.18em!important}.cy-album .bk-paper span{white-space:nowrap;letter-spacing:0!important;font-size:min(11px,2.8vw)!important}</style></head><body><main id="app"></main><div id="toast" class="toast" role="status"></div><script>window.LM_HOSTED=true;
 window.WEDDING_CONFIG={"template": "cygne", "side": "trai", "bride": "Nguyễn Dịu", "groom": "Đắc Duy", "fullBride": "Nguyễn Thị Dịu", "fullGroom": "Nguyễn Đắc Duy", "brideParents": {"father": "Nguyễn Đăng Anh", "mother": "Nguyễn Thị Năng", "address": "TDP Kiền Bái 4, Phường Thiên Hương, TP. Hải Phòng"}, "groomParents": {"father": "Nguyễn Đắc Thành", "mother": "Trần Thị Hạnh", "address": "My Xuyên, Trung Kênh, TP. Bắc Ninh"}, "events": [{"name": "Tiệc cưới", "date": "2027-01-02", "time": "16:00", "venue": "Tư gia nhà trai", "detail": "", "address": "My Xuyên, Trung Kênh, TP. Bắc Ninh", "mapUrl": "", "mapQ": ""}, {"name": "Lễ Thành Hôn", "date": "2027-01-03", "time": "11:00", "venue": "Tư gia nhà trai", "detail": "", "address": "My Xuyên, Trung Kênh, TP. Bắc Ninh", "mapUrl": "", "mapQ": ""}], "invitationEvent": 1, "invitation": "Hai gia đình trân trọng báo tin Lễ Thành Hôn của hai con", "story": "", "timeline": [], "dress": {"note": "", "colors": []}, "groomPhoto": "assets/images/groom.webp", "bridePhoto": "assets/images/bride.webp", "photos": ["assets/images/p01983.webp", "assets/images/p02155.webp", "assets/images/p02518.webp", "assets/images/p01485.webp", "assets/images/p01459.webp", "assets/images/p01360.webp", "assets/images/p01329.webp", "assets/images/p01559.webp", "assets/images/p01576.webp", "assets/images/p02426.webp", "assets/images/p02691.webp", "assets/images/p02762.webp"], "rsvpOn": true, "rsvpCloud": true, "rsvpEndpoint": "", "rsvpCfg": {"count": true, "more": false}, "wishesOn": false, "musicOn": true, "musicSrc": "../music.mp3", "giftOn": true, "gifts": [{"label": "Mừng cưới chú rể", "bank": "MB Bank", "account": "1601050904838", "holder": "NGUYEN DAC DUY", "qrImage": "assets/images/qrre.webp"}, {"label": "Mừng cưới cô dâu", "bank": "TPBank", "account": "86814022004", "holder": "NGUYEN THI DIU", "qrImage": "assets/images/qrdau.webp"}], "guestLabel": "Quý gia đình", "guestSide": "trai", "theme": {"pal": "ruou"}, "cy": {"kicker": "Thiệp mời cưới", "open": "tap", "tone": "color", "hideCoverWhere": true, "thanks": "Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi. Đắc Duy & Nguyễn Dịu cùng hai bên gia đình trân trọng cảm ơn và hân hạnh đón tiếp!"}};
@@ -906,11 +901,9 @@ const Cygne=(()=>{
         const iv=q('.cy-invite')||q('.cy-sec');if(iv)try{iv.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){iv.scrollIntoView();}
         return;
       }
-      const cfg=window.WEDDING_CONFIG||{};
-      const names=cfg.side==='trai'?((cfg.groom||'Đắc Duy')+' & '+(cfg.bride||'Nguyễn Dịu')):((cfg.bride||'Nguyễn Dịu')+' & '+(cfg.groom||'Đắc Duy'));
       const ov=document.createElement('div');
       ov.className='dd-intro-photo';
-      ov.innerHTML='<img src="'+src+'" alt="Ảnh cưới"><div class="dd-intro-cap"><small>Save The Date</small><b>'+esc(names)+'</b><span>02 · 01 · 2027</span></div>';
+      ov.innerHTML='<img src="'+src+'" alt="Ảnh cưới">';
       document.body.appendChild(ov);
       introEl=ov;
       requestAnimationFrame(()=>requestAnimationFrame(()=>{if(introEl)introEl.classList.add('in');}));
@@ -918,8 +911,9 @@ const Cygne=(()=>{
       const prepareBehind=()=>{
         if(behind||stopped)return;behind=true;
         art.classList.add('cy-untied');const tie=q('.cy-tie');if(tie)tie.disabled=true;finish();
-        const iv=q('.cy-invite')||q('.cy-sec');
-        if(iv){try{iv.scrollIntoView({behavior:'instant',block:'start'});}catch(e){iv.scrollIntoView();} $$('.rv',iv).forEach(el=>el.classList.add('in'));}
+        const hero=q('.dd-hero')||q('.cy-invite')||q('.cy-sec');
+        if(hero){try{hero.scrollIntoView({behavior:'instant',block:'start'});}catch(e){hero.scrollIntoView();} $$('.rv',hero).forEach(el=>el.classList.add('in'));}
+        const iv=q('.cy-invite');if(iv)$$('.rv',iv).forEach(el=>el.classList.add('in'));
       };
       const fadeOut=()=>{
         if(fading||!introEl)return;fading=true;
@@ -928,10 +922,10 @@ const Cygne=(()=>{
         introEl.classList.add('out');
         introT.push(setTimeout(clearIntro,1000));
       };
-      const tTap=performance.now()+550;
+      const tTap=performance.now()+450;
       ov.addEventListener('click',()=>{if(performance.now()>=tTap)fadeOut();});
-      introT.push(setTimeout(prepareBehind,1050));
-      introT.push(setTimeout(fadeOut,2750));
+      introT.push(setTimeout(prepareBehind,950));
+      introT.push(setTimeout(fadeOut,2100));
     }
     const lock=v=>document.documentElement.classList.toggle('cy-lock',v);
     const later=(f,ms)=>{T.push(setTimeout(()=>{if(!stopped&&!ended)f();},ms));};
