@@ -933,7 +933,7 @@ const Cygne=(()=>{
        A film of real photos of this bow (loops pulled out, tails drawn taut along the band, the knot gives) runs first,
        sprite sv/cy-untie.webp on two cross-fading layers. Then the two halves of the ribbon are drawn out to the sides
        with the band; the organza, held by them, opens from the middle like a diamond and slides away. */
-    const UN={n:36,cols:8,rows:5,keys:[0, 5, 10, 15, 20, 25, 30, 35],at:[0,380,660,940,1200,1420,1620,1800]};
+    const UN={n:36,cols:8,rows:5,keys:[0, 5, 10, 15, 20, 25, 30, 35],at:[0,570,990,1410,1800,2130,2430,2700]};
     let vg=null;
     function placeVeil(){
       const cov=$('.cy-cover',art),kr=$('.cy-kring',art),vl=$('.cy-vl',art),vr=$('.cy-vr',art);if(!cov||!kr||!vl||!vr)return null;
@@ -953,7 +953,7 @@ const Cygne=(()=>{
       const pos=(el,i)=>{const r=Math.floor(i/UN.cols),c=i%UN.cols;el.style.backgroundPosition=(c/(UN.cols-1)*100)+'% '+(r/(UN.rows-1)*100)+'%';};
       const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
       const frameAt=ms=>{if(ms>=END)return UN.n-1;let i=0;while(ms>AT[i+1])i++;return K[i]+ease((ms-AT[i])/(AT[i+1]-AT[i]))*(K[i+1]-K[i]);};
-      A(q('.cy-sbow'),[{transform:'none'},{transform:'translateY(.6cqi)',offset:.3},{transform:'none'}],{duration:480,easing:'ease-out'});
+      A(q('.cy-sbow'),[{transform:'none'},{transform:'translateY(.6cqi)',offset:.3},{transform:'none'}],{duration:700,easing:'ease-out'});
       const t0=performance.now();pos(la,0);pos(lb,1);
       (function step(now){
         if(stopped)return;const ms=Math.max(0,now-t0),f=frameAt(ms),i=Math.floor(f);
@@ -964,7 +964,7 @@ const Cygne=(()=>{
       later(()=>{
         art.classList.add('cy-untie3');
         const g=vg||placeVeil()||{W:art.getBoundingClientRect().width,H:innerHeight,kx:art.getBoundingClientRect().width/2,ky:innerHeight*.6};
-        const W=g.W,H=g.H,kx=g.kx,ky=g.ky,D=Math.max(kx,W-kx)+W*.12,DUR=1250,N=12,e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+        const W=g.W,H=g.H,kx=g.kx,ky=g.ky,D=Math.max(kx,W-kx)+W*.12,DUR=1850,N=12,e=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
         /* the ribbon ends and the band halves go out together */
         [['l',-1],['r',1]].forEach(([s,dir])=>{
           const kf=[];for(let j=0;j<=N;j++){const t=j/N;kf.push({offset:t,transform:'translateX('+(dir*D*e(t)).toFixed(1)+'px)'});}
@@ -982,11 +982,11 @@ const Cygne=(()=>{
             const pts=dir<0?[[0,0],[top,yT],[tip,ky],[top,yB],[0,H]]:[[top,yT],[3*W,0],[3*W,H],[top,yB],[tip,ky]];
             kf.push({offset:t,transform:'translateX('+tx.toFixed(1)+'px)',opacity:(t<.7?1:1-(t-.7)/.3*.85).toFixed(3),clipPath:'polygon('+pts.map(p2=>p2[0].toFixed(1)+'px '+p2[1].toFixed(1)+'px').join(',')+')'});
           }
-          A(v,kf,{duration:DUR+250,easing:'linear'});
+          A(v,kf,{duration:DUR+370,easing:'linear'});
         });
       },END);
       later(()=>{art.classList.add('cy-untied');const tie=q('.cy-tie');if(tie)tie.disabled=true;finish();
-        setTimeout(()=>{if(stopped)return;const iv=q('.cy-invite')||q('.cy-sec');if(iv)try{iv.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){iv.scrollIntoView();}},450);},END+1550);
+        setTimeout(()=>{if(stopped)return;const iv=q('.cy-invite')||q('.cy-sec');if(iv)try{iv.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){iv.scrollIntoView();}},450);},END+2300);
     }
 
     if(!reduce)art.classList.add('cy-armed');
@@ -1016,7 +1016,7 @@ const Cygne=(()=>{
         A(q('.cy-bg'),[{opacity:1},{opacity:0}],{duration:500,delay:2750,easing:'linear',fill:'forwards'});
         later(write,3300);
       },
-      skip(){finish();},
+      skip(){opened=true;tied=false;untying=true;try{cancelAnimationFrame(raf);}catch(e){}removeEventListener('resize',onResize);art.classList.remove('cy-tied','cy-writing','cy-untying');art.classList.add('cy-untied');const tie=$('.cy-tie',art);if(tie)tie.disabled=true;finish();},
       stop(){stopped=true;T.forEach(clearTimeout);try{cancelAnimationFrame(raf);}catch(e){}removeEventListener('resize',onResize);anims.forEach(a=>{try{a.cancel();}catch(e){}});lock(false);if(io)io.disconnect();removeEventListener('scroll',onScroll);document.removeEventListener('scroll',onScroll,{capture:true});art.removeEventListener('click',onClick);}};
     return api;
   }
@@ -1063,6 +1063,15 @@ const Cygne=(()=>{
     setTimeout(()=>stage.remove(),3900);
   }
   $('#env-stage').addEventListener('click',open);
+  if(location.hash.toLowerCase()!=='#admin'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const sk=document.createElement('button');sk.type='button';sk.id='cy-skip';sk.textContent='Bỏ qua ›';
+    sk.style.cssText='position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:2147483000;padding:10px 18px;border:1px solid rgba(91,31,40,.35);border-radius:999px;background:rgba(255,251,246,.92);color:#5B1F28;font:600 14px/1 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer';
+    document.body.appendChild(sk);
+    const gone=()=>{sk.remove();mo.disconnect();removeEventListener('hashchange',gone);};
+    const art=$('.inv-cy'),mo=new MutationObserver(()=>{if(art.classList.contains('cy-untied'))gone();});
+    mo.observe(art,{attributes:true,attributeFilter:['class']});addEventListener('hashchange',gone);
+    sk.addEventListener('click',e=>{e.stopPropagation();open();$('#env-stage')?.remove();fx.skip();gone();});
+  }
   musicButton?.addEventListener('click',()=>{Music.on?Music.stop():Music.start();musicState();});
   $('.rsvp-shortcut')?.addEventListener('click',()=>$('#cy-rsvp').scrollIntoView({behavior:'smooth'}));
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&Music.on){Music.stop();musicState();}});
