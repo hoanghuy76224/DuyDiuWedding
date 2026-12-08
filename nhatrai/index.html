@@ -1001,7 +1001,7 @@ const Cygne=(()=>{
       const t0=performance.now();pos(la,0);pos(lb,1);
       let cv=null,cx=null,last=-1;
       if(HF.length&&HF.every(m=>m.complete&&m.naturalWidth)){
-        cv=document.createElement('canvas');cv.width=416;cv.height=465;cv.className='cy-sq';cv.style.background='none';cx=cv.getContext('2d');
+        cv=document.createElement('canvas');cv.width=416;cv.height=465;cv.className='cy-sq';cv.style.cssText='width:100%;height:100%;display:block;background:none';cx=cv.getContext('2d');
         cx.drawImage(HF[0],0,0);la.parentNode.appendChild(cv);la.style.display=lb.style.display='none';
       }
       (function step(now){
